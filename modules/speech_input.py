@@ -6,9 +6,18 @@ def get_speech_input():
         with sr.Microphone() as source:
             print("🎤 Listening...")
             audio = r.listen(source)
+    except (AttributeError, OSError) as exc:
+        print(f"Microphone unavailable: {exc}")
+        return input("⌨️ Type your question: ")
+
+    try:
         said = r.recognize_google(audio)
-        print(f"You said: {said}")
-        return said
-    except Exception:
-        # Fallback to keyboard input
-        return input("⌨️ Mic not available. Type your question: ")
+    except sr.UnknownValueError:
+        print("Speech was not understood.")
+        return input("⌨️ Type your question: ")
+    except sr.RequestError as exc:
+        print(f"Speech recognition service error: {exc}")
+        return input("⌨️ Type your question: ")
+
+    print(f"You said: {said}")
+    return said

@@ -75,7 +75,12 @@ cd Ai-Voice-Assistant
 ```bash
 python -m venv .venv
 source .venv/bin/activate   # Linux/macOS
-.venv\Scripts\activate      # Windows
+```
+
+In PowerShell on Windows, activate it with:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
 3. Install dependencies:
