@@ -1,4 +1,4 @@
-openai
+ollama
 python-dotenv
 pyttsx3
 speechrecognition
